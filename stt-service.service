@@ -1,0 +1,41 @@
+[Unit]
+Description=STT Speech-to-Text Service with GPU acceleration
+Documentation=https://github.com/user/TTSsystem
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=30
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=levi
+Group=levi
+WorkingDirectory=/home/levi/projects/TTSsystem
+ExecStartPre=/bin/bash -c 'mkdir -p /home/levi/projects/TTSsystem/logs /home/levi/projects/TTSsystem/uploads /home/levi/projects/TTSsystem/results'
+ExecStartPre=/bin/bash -c 'cd /home/levi/projects/TTSsystem && make -C build'
+ExecStart=/home/levi/projects/TTSsystem/build/stt_service 8080
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=stt-service
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Environment variables for CUDA
+Environment="CUDA_VISIBLE_DEVICES=0"
+Environment="PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/cuda/targets/aarch64-linux/lib"
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=false
+ProtectSystem=false
+ProtectHome=false
+ReadWritePaths=/home/levi/projects/TTSsystem
+
+[Install]
+WantedBy=multi-user.target

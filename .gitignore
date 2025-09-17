@@ -1,3 +1,51 @@
-
 # YoYo AI version control directory
 .yoyo/
+# Build artifacts
+build/
+*.o
+*.so
+*.a
+
+# Python environments  
+.venv/
+.venv_cuda/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime data
+logs/
+results/
+uploads/
+*.db
+*.log
+
+# Audio files (except small samples)
+*.wav
+*.mp3
+*.m4a
+*.flac
+!sample_audio.wav
+!test_audio.wav
+
+# Development environments
+.vscode/
+.idea/
+.claude/
+.yoyo/
+
+# PyTorch build (users build their own)
+pytorch_build/
+pytorch/
+audio/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
