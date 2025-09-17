@@ -1,5 +1,7 @@
 # STT Service for NVIDIA Jetson Orin
 
+Created by [Levi DeHaan](https://levidehaan.com)  
+
 High-performance Speech-to-Text service optimized for NVIDIA Jetson Orin Developer Edition using Faster-Whisper with CUDA acceleration.
 
 ## Features
@@ -521,4 +523,4 @@ python3 monitor_gpu.py
 
 ## License
 
-MIT License - see LICENSE file for details.
+MIT License
